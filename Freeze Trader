@@ -1,0 +1,66 @@
+-- Place this LocalScript inside StarterGui
+
+-- Create the ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "ClarkFreezeTrader"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Create the main frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 300, 0, 200)
+frame.Position = UDim2.new(0.5, -150, 0.5, -100)
+frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+frame.BorderSizePixel = 2
+frame.Parent = screenGui
+
+-- Title Text
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 50)
+title.BackgroundTransparency = 1
+title.Text = "Clark's freeze trader"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextScaled = true
+title.Font = Enum.Font.SourceSansBold
+title.Parent = frame
+
+-- Freeze Trade Button
+local freezeBtn = Instance.new("TextButton")
+freezeBtn.Size = UDim2.new(0, 200, 0, 50)
+freezeBtn.Position = UDim2.new(0.5, -100, 0, 60)
+freezeBtn.Text = "Freeze Trade"
+freezeBtn.TextScaled = true
+freezeBtn.Font = Enum.Font.SourceSansBold
+freezeBtn.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+freezeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+freezeBtn.Parent = frame
+
+-- Force Accept Button
+local forceBtn = Instance.new("TextButton")
+forceBtn.Size = UDim2.new(0, 200, 0, 50)
+forceBtn.Position = UDim2.new(0.5, -100, 0, 120)
+forceBtn.Text = "Force Accept"
+forceBtn.TextScaled = true
+forceBtn.Font = Enum.Font.SourceSansBold
+forceBtn.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+forceBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+forceBtn.Parent = frame
+
+-- Notification function
+local function notify(msg)
+	game.StarterGui:SetCore("SendNotification", {
+		Title = "Notification";
+		Text = msg;
+		Duration = 3;
+	})
+end
+
+-- Freeze Trade Button Function
+freezeBtn.MouseButton1Click:Connect(function()
+	notify("Successfully freezed")
+end)
+
+-- Force Accept Button Function
+forceBtn.MouseButton1Click:Connect(function()
+	game.Players.LocalPlayer:Kick("Stop exploiting you bum :)))")
+end)
